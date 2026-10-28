@@ -2,8 +2,8 @@
 *****************************************************************************
 @file         Deneyap_CiftKanalliCizgiAlgilama.h
 @mainpage     Deneyap Line Follower Arduino library header file
-@version      v1.1.0
-@date         October 21, 2026
+@version      v1.1.1
+@date         October 28, 2026
 @brief        This file contains all function prototypes and macros
               for Deneyap Line Follower Arduino library
 
@@ -76,6 +76,7 @@ typedef LineFollower2Channel LineFollower; // Kept for compatibility with v1.0.x
 #define LINEFOLLOWER_4CH_SENSOR_COUNT 4
 #define LINEFOLLOWER_4CH_DEFAULT_TIMEOUT (uint16_t)1500 // in microseconds
 #define LINEFOLLOWER_4CH_MAX_TIMEOUT (uint16_t)32767    // in microseconds
+#define LINEFOLLOWER_4CH_CONNECT_TRIES 3                // begin() connection attempts
 
 #define EMITTER_ON 1
 #define EMITTER_OFF 0

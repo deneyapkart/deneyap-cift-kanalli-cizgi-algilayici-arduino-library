@@ -33,6 +33,8 @@ void setup() {
     if (!CizgiAlgilamaSensor.begin(0x07)) {                         // begin(slaveAdress) fonksiyonu ile cihazların haberleşmesi başlatılması
         delay(3000);
         Serial.println("I2C bağlantısı başarısız ");                // I2C bağlantısı başarısız olursa seri port ekranına yazdırılması
+        Serial.println("Kablo bağlantısını kontrol ediniz. Bağlantı doğruysa kartın USB kablosunu çıkarıp");
+        Serial.println("tekrar takarak algılayıcının enerjisini kesip yeniden veriniz.");
         while (1);
     }
 

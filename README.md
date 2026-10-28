@@ -60,6 +60,8 @@ Each sensor reads the white surface and the black line differently depending on 
 
 Calibration values are not stored permanently; calibrate every time the board starts, and again if the lighting or the surface changes.
 
+If the board is reset (upload, RESET button, opening the serial monitor) while it is talking to the 4 channel module, the module may stop responding until its power is removed: `begin()` fails or every read fails. Unplug the board's USB cable and plug it back in to power-cycle the module. A short `delay()` between reads in `loop()` makes this less likely.
+
 ## :globe_with_meridians:Repository Contents
 - `/docs ` README_tr.md and product photos
 - `/examples/2Kanal_TCRT5000 ` Examples for the 2 channel (TCRT5000) module
@@ -69,6 +71,8 @@ Calibration values are not stored permanently; calibrate every time the board st
 - `library.properties ` General library properties for the Arduino package manager
 
 ## Version History
+1.1.1 - 4 channel module: `begin()` tries the connection up to 3 times before failing (a board reset during an I2C transfer can make the first attempt fail); examples print a power-cycle hint when the connection fails; README note about the module hanging after a board reset
+
 1.1.0 - added 4 channel line follower (GP2S700HCP) support with `LineFollower4Channel` class, renamed `LineFollower` class to `LineFollower2Channel` (`LineFollower` is still available), `getFwVersion()` returns the version instead of printing it (high byte major, low byte minor), `begin()` uses the given I2C port, I2C address macros corrected, examples fixed, calibration guide and step-by-step instructions added to the examples
 
 1.0.2 - library.properties update

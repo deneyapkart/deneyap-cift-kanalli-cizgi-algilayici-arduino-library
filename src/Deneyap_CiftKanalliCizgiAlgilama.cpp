@@ -4,8 +4,8 @@
 @mainpage     Deneyap Dual Channel Line Follower TCRT5000 Arduino library
               source file
 @maintainer   RFtek Electronics <techsupport@rftek.com.tr>
-@version      v1.1.0
-@date         October 21, 2026
+@version      v1.1.1
+@date         October 28, 2026
 @brief        Includes functions to control Deneyap Dual Channel Line
               Follower TCRT5000 (LineFollower2Channel)
 
