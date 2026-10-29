@@ -45,23 +45,27 @@ bool LineFollower4Channel::begin(uint8_t address, TwoWire &wirePort) {
 
     // If the board was reset during an I2C transfer, the module may still hold
     // SDA low and the first transfer fails; that failed transfer frees the bus,
-    // so try again before giving up. A module that acknowledges its address but
-    // does not answer requests (firmware version reads 0) is not usable either.
+    // so try again before giving up. After such a reset the module can also
+    // acknowledge its address and even answer the first request, then stop
+    // answering; so every attempt configures the module and reads the sensors
+    // once, and any failed step counts as not connected.
+    uint16_t sensorValues[LINEFOLLOWER_4CH_SENSOR_COUNT];
     bool connected = false;
     for (uint8_t i = 0; i < LINEFOLLOWER_4CH_CONNECT_TRIES && !connected; i++) {
         if (i > 0)
             delay(10);
-        connected = isConnected() && getFwVersion() != 0;
+        if (!isConnected() || getFwVersion() == 0)
+            continue;
+        delay(10);
+        if (!SetDimmingLevel(_dimmingLevel))
+            continue;
+        delay(10);
+        if (!SetTimeout(_timeout))
+            continue;
+        delay(10);
+        connected = ReadSensorValues(sensorValues);
     }
-    if (!connected)
-        return false;
-
-    delay(10);
-    SetDimmingLevel(_dimmingLevel);
-    delay(10);
-    SetTimeout(_timeout);
-
-    return true;
+    return connected;
 }
 
 /**
