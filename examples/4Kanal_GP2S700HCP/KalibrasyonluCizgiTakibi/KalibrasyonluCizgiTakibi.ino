@@ -51,6 +51,7 @@
 
 LineFollower4Channel CizgiAlgilamaSensor;                           // 4 kanallı çizgi algılayıcı için class tanımlaması
 uint16_t SensorDegerleri[LINEFOLLOWER_4CH_SENSOR_COUNT];            // Sensör değerlerinin saklanacağı dizi
+uint8_t ArdArdaHata = 0;                                            // Algılayıcının art arda yanıt vermediği tur sayısı
 
 void setup() {
     Serial.begin(115200);                                           // Seri haberleşme başlatılması
@@ -127,6 +128,16 @@ void loop() {
     }
     Serial.print("Çizgi Konumu: ");
     Serial.println(CizgiKonumu);                                    // Çizgi konumunun seri port ekranına yazdırılması
+
+    if (CizgiAlgilamaSensor.getFwVersion() == 0) {                  // Algılayıcı yanıt vermezse versiyon 0 okunur
+        if (++ArdArdaHata == 3) {
+            Serial.println("Algılayıcı yanıt vermiyor. Kartın USB kablosunu çıkarıp tekrar takarak");
+            Serial.println("algılayıcının enerjisini kesip yeniden veriniz.");
+        }
+    }
+    else {
+        ArdArdaHata = 0;
+    }
 
     delay(250);
 }

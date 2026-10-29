@@ -48,7 +48,7 @@ bool LineFollower4Channel::begin(uint8_t address, TwoWire &wirePort) {
     // so try again before giving up. After such a reset the module can also
     // acknowledge its address and even answer the first request, then stop
     // answering; so every attempt configures the module and reads the sensors
-    // once, and any failed step counts as not connected.
+    // once with the emitters on, and any failed step counts as not connected.
     uint16_t sensorValues[LINEFOLLOWER_4CH_SENSOR_COUNT];
     bool connected = false;
     for (uint8_t i = 0; i < LINEFOLLOWER_4CH_CONNECT_TRIES && !connected; i++) {
@@ -63,7 +63,7 @@ bool LineFollower4Channel::begin(uint8_t address, TwoWire &wirePort) {
         if (!SetTimeout(_timeout))
             continue;
         delay(10);
-        connected = ReadSensorValues(sensorValues);
+        connected = Read(sensorValues, ON);
     }
     return connected;
 }

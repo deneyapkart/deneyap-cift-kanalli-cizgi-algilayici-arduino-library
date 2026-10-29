@@ -27,6 +27,7 @@
 
 LineFollower4Channel CizgiAlgilamaSensor;                           // 4 kanallı çizgi algılayıcı için class tanımlaması
 uint16_t SensorDegerleri[LINEFOLLOWER_4CH_SENSOR_COUNT];            // Sensör değerlerinin saklanacağı dizi
+uint8_t ArdArdaHata = 0;                                            // Art arda başarısız okuma sayısı
 
 void setup() {
     Serial.begin(115200);                                           // Seri haberleşme başlatılması
@@ -50,6 +51,7 @@ void setup() {
 
 void loop() {
     if (CizgiAlgilamaSensor.Read(SensorDegerleri, LineFollower4Channel::ON)) {  // IR LED'ler açıkken sensör değerlerinin okunması
+        ArdArdaHata = 0;
         for (uint8_t i = 0; i < LINEFOLLOWER_4CH_SENSOR_COUNT; i++) {
             Serial.print(i + 1);
             Serial.print(".Sensör: ");
@@ -60,6 +62,10 @@ void loop() {
     }
     else {
         Serial.println("Sensör değerleri okunamadı");
+        if (++ArdArdaHata == 5) {                                   // Okuma art arda 5 kez başarısız olursa modül yanıt vermiyordur
+            Serial.println("Algılayıcı yanıt vermiyor. Kartın USB kablosunu çıkarıp tekrar takarak");
+            Serial.println("algılayıcının enerjisini kesip yeniden veriniz.");
+        }
     }
 
     delay(250);
