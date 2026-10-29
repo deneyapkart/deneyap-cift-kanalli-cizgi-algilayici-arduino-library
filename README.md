@@ -60,7 +60,7 @@ Each sensor reads the white surface and the black line differently depending on 
 
 Calibration values are not stored permanently; calibrate every time the board starts, and again if the lighting or the surface changes.
 
-If the board is reset (upload, RESET button, opening the serial monitor) while it is talking to the 4 channel module, the module may stop responding until its power is removed: `begin()` fails or every read fails. Unplug the board's USB cable and plug it back in to power-cycle the module. A short `delay()` between reads in `loop()` makes this less likely.
+If the board is reset (upload, RESET button, opening the serial monitor) while it is talking to the 4 channel module, the module may stop responding until its power is removed and `begin()` fails. Unplug the board's USB cable and plug it back in to power-cycle the module. A short `delay()` between reads in `loop()` makes this less likely.
 
 ## :globe_with_meridians:Repository Contents
 - `/docs ` README_tr.md and product photos
@@ -71,7 +71,7 @@ If the board is reset (upload, RESET button, opening the serial monitor) while i
 - `library.properties ` General library properties for the Arduino package manager
 
 ## Version History
-1.1.1 - 4 channel module: `begin()` tries the connection up to 3 times before failing (a board reset during an I2C transfer can make the first attempt fail); examples print a power-cycle hint when the connection fails; README note about the module hanging after a board reset
+1.1.1 - 4 channel module: `begin()` tries the connection up to 3 times before failing (a board reset during an I2C transfer can make the first attempt fail); examples print a power-cycle hint when the connection fails; README note about the module hanging after a board reset; `begin()` also checks that the module answers a firmware version request, so it fails when the module acknowledges its address but does not answer after a board reset (before, every read failed silently)
 
 1.1.0 - added 4 channel line follower (GP2S700HCP) support with `LineFollower4Channel` class, renamed `LineFollower` class to `LineFollower2Channel` (`LineFollower` is still available), `getFwVersion()` returns the version instead of printing it (high byte major, low byte minor), `begin()` uses the given I2C port, I2C address macros corrected, examples fixed, calibration guide and step-by-step instructions added to the examples
 

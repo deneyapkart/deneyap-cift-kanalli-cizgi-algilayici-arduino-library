@@ -4,7 +4,7 @@
 @mainpage     Deneyap 4 Channel Line Follower GP2S700HCP Arduino library
               source file
 @version      v1.1.1
-@date         October 28, 2026
+@date         October 29, 2026
 @brief        Includes functions to control Deneyap Line Follower with
               GP2S700HCP sensors (LineFollower4Channel)
 
@@ -45,12 +45,13 @@ bool LineFollower4Channel::begin(uint8_t address, TwoWire &wirePort) {
 
     // If the board was reset during an I2C transfer, the module may still hold
     // SDA low and the first transfer fails; that failed transfer frees the bus,
-    // so try again before giving up.
+    // so try again before giving up. A module that acknowledges its address but
+    // does not answer requests (firmware version reads 0) is not usable either.
     bool connected = false;
     for (uint8_t i = 0; i < LINEFOLLOWER_4CH_CONNECT_TRIES && !connected; i++) {
         if (i > 0)
             delay(10);
-        connected = isConnected();
+        connected = isConnected() && getFwVersion() != 0;
     }
     if (!connected)
         return false;

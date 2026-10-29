@@ -59,7 +59,7 @@ Her sensör beyaz zemini ve siyah çizgiyi ortamın ışığına ve yüzeye gör
 
 Kalibrasyon değerleri kalıcı olarak saklanmaz, kart her başladığında kalibrasyon tekrar yapılmalıdır. Ortamın ışığı ya da zemin değişirse de kalibrasyonu tekrarlayın.
 
-Kart, 4 kanallı modülle haberleşirken yeniden başlatılırsa (kod yükleme, RESET butonu, seri port ekranını açma) modül, enerjisi kesilene kadar yanıt vermeyebilir: `begin()` başarısız olur ya da hiçbir okuma yapılamaz. Kartın USB kablosunu çıkarıp tekrar takarak modülün enerjisini kesip yeniden verin. `loop()` içinde okumalar arasına kısa bir `delay()` koymak bu durumun olasılığını azaltır.
+Kart, 4 kanallı modülle haberleşirken yeniden başlatılırsa (kod yükleme, RESET butonu, seri port ekranını açma) modül, enerjisi kesilene kadar yanıt vermeyebilir ve `begin()` başarısız olur. Kartın USB kablosunu çıkarıp tekrar takarak modülün enerjisini kesip yeniden verin. `loop()` içinde okumalar arasına kısa bir `delay()` koymak bu durumun olasılığını azaltır.
 
 ## :globe_with_meridians:Repo İçeriği
 - `/docs` README_tr.md ve ürün fotoğrafları
@@ -70,7 +70,7 @@ Kart, 4 kanallı modülle haberleşirken yeniden başlatılırsa (kod yükleme, 
 - `library.properties` Arduino yöneticisi için genel kütüphane özellikleri
 
 ## Sürüm Geçmişi
-1.1.1 - 4 kanallı modül: `begin()` başarısız saymadan önce bağlantıyı 3 kez deniyor (kart bir I2C aktarımı sırasında yeniden başlatılırsa ilk deneme başarısız olabiliyor); bağlantı kurulamazsa örnekler modülün enerjisinin kesilmesini öneriyor; kart yeniden başlatıldıktan sonra modülün yanıt vermemesi hakkında README notu eklendi
+1.1.1 - 4 kanallı modül: `begin()` başarısız saymadan önce bağlantıyı 3 kez deniyor (kart bir I2C aktarımı sırasında yeniden başlatılırsa ilk deneme başarısız olabiliyor); bağlantı kurulamazsa örnekler modülün enerjisinin kesilmesini öneriyor; kart yeniden başlatıldıktan sonra modülün yanıt vermemesi hakkında README notu eklendi; `begin()` modülün yazılım versiyonu isteğine yanıt verdiğini de kontrol ediyor, kart yeniden başlatıldıktan sonra modül adresine yanıt verip isteklere yanıt vermediğinde başarısız oluyor (önceden tüm okumalar sessizce başarısız oluyordu)
 
 1.1.0 - `LineFollower4Channel` sınıfı ile 4 kanallı çizgi algılayıcı (GP2S700HCP) desteği eklendi, `LineFollower` sınıfının adı `LineFollower2Channel` oldu (`LineFollower` kullanılmaya devam edilebilir), `getFwVersion()` versiyonu yazdırmak yerine döndürüyor (üst byte major, alt byte minor), `begin()` verilen I2C portunu kullanıyor, I2C adres makroları düzeltildi, örnekler düzeltildi, kalibrasyon rehberi ve örneklere adım adım kullanım talimatları eklendi
 

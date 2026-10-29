@@ -3,7 +3,7 @@
 @file         Deneyap_CiftKanalliCizgiAlgilama.h
 @mainpage     Deneyap Line Follower Arduino library header file
 @version      v1.1.1
-@date         October 28, 2026
+@date         October 29, 2026
 @brief        This file contains all function prototypes and macros
               for Deneyap Line Follower Arduino library
 
